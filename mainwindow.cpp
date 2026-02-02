@@ -54,7 +54,6 @@ void MainWindow::monitoring() {
     while (!PingState.Stop) {
         bool result = ping_host("8.8.8.8");
 
-        // Обновляем UI через invokeMethod для безопасности
         QMetaObject::invokeMethod(this, [this, result]() {
             if (result) {
                 ui->StatusLabel->setText("Status: OK");
@@ -66,7 +65,6 @@ void MainWindow::monitoring() {
         std::this_thread::sleep_for(std::chrono::milliseconds(delay));
     }
 
-    // Сбрасываем флаги после завершения
     PingState.IsWorking = false;
     monitoringThreadRunning = false;
 }
@@ -78,7 +76,6 @@ void MainWindow::on_StartMonitoringButton_clicked()
         PingState.IsWorking = true;
         monitoringThreadRunning = true;
 
-        // Если предыдущий поток завершен, создаем новый
         if (PingThread.joinable()) {
             PingThread.join();
         }
@@ -97,7 +94,6 @@ void MainWindow::on_StopMonitoringButton_clicked()
     PingState.Stop = true;
     PingState.IsWorking = false;
 
-    // Ждем завершения потока
     if (PingThread.joinable()) {
         PingThread.join();
     }
